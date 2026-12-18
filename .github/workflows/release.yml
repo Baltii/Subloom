@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         id: release
         with:
           target-branch: release-candidate
@@ -50,7 +50,7 @@ jobs:
           ALLOW_DRAFT_RELEASE: 'true'
       - name: Prepare the next release PR only after draft/tag resolution
         if: steps.publication.outputs.released != 'true' && steps.publication.outputs.pending != 'true'
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           target-branch: release-candidate
           config-file: release-please-config.json
